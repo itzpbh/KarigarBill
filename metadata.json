@@ -1,0 +1,6 @@
+{
+  "name": "KarigarBill",
+  "description": "Voice first invoicing and instant UPI payment assistant for Indian local service technicians.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
