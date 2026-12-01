@@ -29,7 +29,7 @@ export function RecentBillsList({
   return (
     <section
       aria-label="Recent bills"
-      className="rounded-3xl border border-slate-200 bg-white p-6"
+      className="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white p-4 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="heading-6 text-slate-900">Recent bills</h2>
@@ -84,46 +84,44 @@ export function RecentBillsList({
             const isConfirming = confirmDeleteId === invoice.id;
 
             return (
-              <li key={invoice.id} className="py-2 first:pt-0 last:pb-0">
+              <li key={invoice.id} className="min-w-0 py-2 first:pt-0 last:pb-0">
                 <div
-                  className={`flex items-stretch gap-2 rounded-2xl transition-colors duration-300 ease-weighted ${
+                  className={`flex min-w-0 items-center gap-1 rounded-2xl transition-colors duration-300 ease-weighted ${
                     isSelected ? 'bg-emerald-50/70' : 'hover:bg-slate-50'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => onSelectInvoice(invoice)}
-                    className="flex min-h-16 flex-1 items-center justify-between gap-3 rounded-2xl px-3 py-3 text-left active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                    className="flex min-h-16 min-w-0 flex-1 items-center justify-between gap-3 overflow-hidden rounded-2xl px-3 py-3 text-left active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
                   >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <p className="title-3 truncate text-slate-900">
-                          {invoice.customerName}
-                        </p>
-                      </div>
+                    <div className="min-w-0 flex-1 overflow-hidden">
+                      <p className="title-3 truncate text-slate-900">
+                        {invoice.customerName}
+                      </p>
                       <p className="body-6 mt-0.5 truncate text-slate-600">
                         {itemsSummary}
                       </p>
-                      <div className="caption-4 mt-1 flex flex-wrap items-center gap-2 text-slate-500">
-                        <span className="font-mono">{invoice.invoiceNumber}</span>
+                      <div className="caption-4 mt-1 flex flex-wrap items-center gap-1.5 text-slate-500">
+                        <span className="font-mono whitespace-nowrap">{invoice.invoiceNumber}</span>
                         <span aria-hidden="true">·</span>
-                        <span>{formatBillTime(invoice.createdAt)}</span>
+                        <span className="whitespace-nowrap">{formatBillTime(invoice.createdAt)}</span>
                       </div>
                     </div>
 
                     <div className="flex shrink-0 flex-col items-end gap-1">
-                      <span className="title-2 font-mono tabular-nums text-slate-900">
+                      <span className="title-2 font-mono tabular-nums whitespace-nowrap text-slate-900">
                         {formatINR(invoice.totalAmount)}
                       </span>
                       <span
-                        className={`caption-3 inline-flex items-center gap-1 ${
+                        className={`caption-3 inline-flex items-center gap-1 whitespace-nowrap ${
                           isPaid ? 'text-emerald-700' : 'text-amber-700'
                         }`}
                       >
                         {isPaid ? (
-                          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         ) : (
-                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                          <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         )}
                         <span>{isPaid ? 'Paid' : 'Pending'}</span>
                       </span>
@@ -136,7 +134,7 @@ export function RecentBillsList({
                   </button>
 
                   {isConfirming ? (
-                    <div className="flex items-center gap-1 pr-2">
+                    <div className="flex shrink-0 items-center gap-1 pr-2">
                       <button
                         type="button"
                         onClick={() => {
@@ -160,7 +158,7 @@ export function RecentBillsList({
                       type="button"
                       onClick={() => setConfirmDeleteId(invoice.id)}
                       aria-label={`Delete bill for ${invoice.customerName}`}
-                      className="my-auto mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-400 transition-colors duration-300 ease-weighted hover:bg-red-50 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+                      className="mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-400 transition-colors duration-300 ease-weighted hover:bg-red-50 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>

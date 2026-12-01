@@ -201,7 +201,7 @@ export default function App() {
         {/* Mobile shows compact summary above voice capture on Home; Desktop shows 2-column split */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           {/* Primary Active Workspace Column */}
-          <div className="flex flex-col gap-6 lg:col-span-7">
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
             {step === 'capture' && (
               <div className="lg:hidden">
                 <SummaryStrip
@@ -246,7 +246,7 @@ export default function App() {
 
           {/* Right Column on Desktop (Summary + Recent Bills); Below on Mobile Home */}
           <aside
-            className={`flex flex-col gap-6 lg:col-span-5 ${
+            className={`min-w-0 flex-col gap-6 lg:col-span-5 ${
               step !== 'capture' ? 'hidden lg:flex' : 'flex'
             }`}
           >
